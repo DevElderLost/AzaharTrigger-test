@@ -62,6 +62,9 @@ export DEPLOY_OPENGL=1
 export DEPLOY_VULKAN=1
 export DEPLOY_SDL=1
 export DEPLOY_PIPEWIRE=1
+# Stock Arch mesa's libgallium links libLLVM (llvmpipe); quick-sharun aborts on
+# that unless told otherwise. Accept the larger AppImage.
+export I_WANT_FAT_APPIMAGE=1
 
 mkdir -p "$OUTPATH"
 
