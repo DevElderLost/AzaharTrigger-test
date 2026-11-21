@@ -19,13 +19,16 @@ fi
 mkdir -p build
 cd build
 # - USE_SYSTEM_QT: the bundled (downloaded) Qt is not available for aarch64.
+# - CMAKE_CXX_SCAN_FOR_MODULES=OFF + GCC: with clang on Arch, CMake tries to
+#   synthesize the C++ `std` module (bits/std.cc) and fails at generate time.
 # - ENABLE_FFMPEG=OFF: the build requires exactly FFmpeg 7.x, rolling distros
 #   ship a different major version.
 cmake .. -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_C_COMPILER=clang \
-    -DCMAKE_CXX_COMPILER=clang++ \
+    -DCMAKE_C_COMPILER=gcc \
+    -DCMAKE_CXX_COMPILER=g++ \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
     -DCMAKE_C_COMPILER_LAUNCHER=ccache \
     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
     -DUSE_SYSTEM_QT=ON \
